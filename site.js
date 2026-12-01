@@ -133,17 +133,36 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', open);
 });
 
-// Forms post to Netlify Forms when deployed there; locally they just show the thank-you state.
+// Forms post to Netlify Forms. The thank-you panel appears ONLY when the post really succeeded.
+// This used to show it whichever way the request went, which is how every enquiry sent while form
+// detection was switched off was lost in silence: Netlify answered 404, fetch does not throw on 404,
+// and the visitor was thanked anyway. On a failure now the form stays on screen with everything the
+// visitor typed still in it, and says so, so nothing is thrown away without anyone noticing.
 document.querySelectorAll('form[data-netlify]').forEach(form => {
+  const button = form.querySelector('[type="submit"]');
+  const idleLabel = button ? button.textContent : '';
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    const old = form.querySelector('.form-error');
+    if (old) old.remove();
     const data = new FormData(form);
     const multipart = form.enctype === 'multipart/form-data';
+    if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+    let ok = false;
     try {
-      await fetch('/', multipart ? { method: 'POST', body: data }
+      const res = await fetch('/', multipart
+        ? { method: 'POST', body: data }
         : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
-    } catch (_) { /* offline or local preview */ }
-    form.classList.add('sent');
+      ok = res.ok;
+    } catch (_) { ok = false; }   // offline, or the request never left
+    if (button) { button.disabled = false; button.textContent = idleLabel; }
+    if (ok) { form.classList.add('sent'); return; }
+    const note = document.createElement('p');
+    note.className = 'form-error';
+    note.setAttribute('role', 'alert');
+    note.textContent = 'Sorry, that did not send. Please try again, or email us at ' + CONTACT.email + '.';
+    form.appendChild(note);
+    note.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 });
 
