@@ -2,18 +2,27 @@
 [build]
   publish = "."
 
-# The working notes live in the repo root, which means Netlify would serve them
-# at /CONTENT-CHECK.md and /IMAGE-PLAN.md to anyone who asks. They hold internal
-# review notes and a working email address, so they are blocked rather than
-# deleted — the files stay in git for us, they just are not on the website.
+# ---------------------------------------------------------------------------
+# Redirects. All of them live here — there is no _redirects file, so there is
+# only one place to look.
+# ---------------------------------------------------------------------------
+
+# Old URL kept alive: the bikes page became the business page.
 [[redirects]]
-  from = "/CONTENT-CHECK.md"
-  to = "/404.html"
-  status = 404
-  force = true
+  from = "/bikes"
+  to = "/fleet"
+  status = 301
 
 [[redirects]]
-  from = "/IMAGE-PLAN.md"
+  from = "/bikes.html"
+  to = "/fleet"
+  status = 301
+
+# docs/ holds our own working notes. Publishing the repo root means Netlify
+# would otherwise serve them to anyone who asks for the path, and they contain
+# internal review notes. They stay in git for us; they are not on the website.
+[[redirects]]
+  from = "/docs/*"
   to = "/404.html"
   status = 404
   force = true
@@ -32,16 +41,17 @@
 # ---------------------------------------------------------------------------
 # TEMPORARY: keep the site out of search results.
 #
-# The contact details on every page are still placeholders (+91 00000 00000,
-# hello@idelivery.in, "[address line], [city] [PIN]"). If Google indexes those
-# now, the wrong number outlives the fix — cached snippets and stale results
-# hang around long after the page changes.
+# This went on while every page still showed placeholder contact details, so
+# that Google would not index a wrong phone number and keep serving it from
+# cache long after the page was fixed. Those details are real now, and the
+# enquiry forms work, so the original reason has gone — this block is still
+# here only because nobody has said to lift it yet.
 #
 # Deliberately NOT done with robots.txt: blocking the crawl would stop Google
 # from ever reading this header, and a URL linked from elsewhere could still be
 # indexed bare. Letting it crawl and telling it "noindex" is what actually works.
 #
-# DELETE THIS WHOLE BLOCK the moment the real phone, email and address are in.
+# DELETE THIS WHOLE BLOCK to let the site be found.
 # ---------------------------------------------------------------------------
 [[headers]]
   for = "/*"
