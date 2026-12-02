@@ -220,7 +220,19 @@ const TESTIMONIALS = [
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-if (TESTIMONIALS.length) {
+// Add ?preview=voices to any page to see the section with obvious stand-in text, on the live
+// site as well as locally. It is the only way placeholder quotes can ever appear: the list above
+// stays empty, so no visitor arriving normally can be shown words nobody said. Every line is
+// prefixed PREVIEW so a screenshot of it cannot be mistaken for the real thing either.
+const previewVoices = new URLSearchParams(location.search).get('preview') === 'voices';
+const VOICES = TESTIMONIALS.length ? TESTIMONIALS : (previewVoices ? [
+  { quote: 'PREVIEW — a rider quote goes here. Two or three sentences in their own words: what they were riding before, what they save now, and how we looked after them when something went wrong.',
+    name: 'Rider name', role: 'Delivery rider, Coimbatore' },
+  { quote: 'PREVIEW — a business quote goes here. Whoever signs off the fleet, saying what changed for their operation. The company logo sits in the top corner.',
+    name: 'Contact name', role: 'Head of Operations, Company', logo: 'zepto.svg' },
+] : []);
+
+if (VOICES.length) {
   const anchor = document.querySelector('#partners');
   if (anchor) {
     const sec = document.createElement('section');
@@ -233,7 +245,7 @@ if (TESTIMONIALS.length) {
           '<h2><span class="hl">Trusted by the teams</span><span class="hl accent">that move India.</span></h2>' +
         '</div></div>' +
         '<ul class="voices">' +
-        TESTIMONIALS.map((t, i) =>
+        VOICES.map((t, i) =>
           `<li class="voice reveal${i ? ' d' + Math.min(i, 3) : ''}">` +
             '<span class="voice-mark" aria-hidden="true">&rdquo;</span>' +
             (t.logo ? `<img class="voice-logo" src="img/clients/${esc(t.logo)}" alt="" loading="lazy">` : '') +
