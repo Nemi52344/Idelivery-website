@@ -193,6 +193,62 @@ document.querySelectorAll('[data-plan]').forEach(btn => {
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ---------------------------------------------------------------------------
+// What customers say. Add one entry per quote and the section appears on the
+// home page, above the partners strip. Leave the list empty and the section is
+// not rendered at all, so an empty "Trusted by" heading never ships.
+//
+// These are attributed to named people at named companies, so every word has to
+// be something that person actually said and is happy to be quoted on. Get it in
+// writing before it goes up. Do not paraphrase, and do not write one to fill the
+// space.
+//
+//   quote : what they said, without the surrounding quotation marks
+//   name  : the person
+//   role  : their title and company, e.g. 'Head of Operations, Zepto'
+//   logo  : optional filename in img/clients/ - see CLIENTS below for what exists
+// ---------------------------------------------------------------------------
+const TESTIMONIALS = [
+  // {
+  //   quote: 'iDelivery had forty riders on the road for us inside a fortnight, and kept them running through the festival peak.',
+  //   name:  'Full Name',
+  //   role:  'Head of Operations, Company',
+  //   logo:  'zepto.svg',
+  // },
+];
+
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+if (TESTIMONIALS.length) {
+  const anchor = document.querySelector('#partners');
+  if (anchor) {
+    const sec = document.createElement('section');
+    sec.id = 'voices';
+    sec.className = 'voices-sec';
+    sec.innerHTML =
+      '<div class="wrap">' +
+        '<div class="head reveal"><div>' +
+          '<p class="pt-label">What customers say</p>' +
+          '<h2><span class="hl">Trusted by the teams</span><span class="hl accent">that move India.</span></h2>' +
+        '</div></div>' +
+        '<ul class="voices">' +
+        TESTIMONIALS.map((t, i) =>
+          `<li class="voice reveal${i ? ' d' + Math.min(i, 3) : ''}">` +
+            '<span class="voice-mark" aria-hidden="true">&rdquo;</span>' +
+            (t.logo ? `<img class="voice-logo" src="img/clients/${esc(t.logo)}" alt="" loading="lazy">` : '') +
+            `<blockquote>${esc(t.quote)}</blockquote>` +
+            '<div class="voice-by">' +
+              `<span class="voice-ava" aria-hidden="true">${esc(initials(t.name))}</span>` +
+              `<span class="voice-who"><b>${esc(t.name)}</b><span>${esc(t.role)}</span></span>` +
+            '</div>' +
+          '</li>').join('') +
+        '</ul>' +
+      '</div>';
+    anchor.parentNode.insertBefore(sec, anchor);
+  }
+}
+
 // Client logos: one list, shown as a scrolling strip on every page.
 // The home page has its own Clients and Partners section ([data-clients]); other pages get a compact strip before the footer.
 // [file, name, height in px]: heights balance visual weight across wide wordmarks and square marks.
