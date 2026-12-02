@@ -24,9 +24,11 @@
   --ease: cubic-bezier(.2,.7,.2,1);
   --grad: linear-gradient(90deg, var(--teal), var(--orange));
   /* One exception to Montserrat-only: words somebody actually said. Loaded on index.html,
-     the only page that carries the quotes. The local fallbacks are text serifs too, so a
-     blocked webfont degrades to something of the same shape rather than to the sans. */
-  --quote-face: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+     the only page that carries the quotes. Montserrat and DM Sans are both geometric, so
+     the section still looks like the rest of the site - DM Sans is simply drawn narrower.
+     The fallbacks are the narrowest system sans, never Montserrat, because falling back to
+     Montserrat would bring back the four-words-a-line problem this was chosen to fix. */
+  --quote-face: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1655,18 +1657,17 @@ main > section.clients-strip { padding: 56px 0 60px; background: #faf9f7; border
 .voice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
   background: linear-gradient(90deg, var(--orange), var(--teal)); }
 @media (hover: hover) { .voice:hover { transform: translateY(-3px); box-shadow: 0 26px 56px -30px rgba(7,6,11,.5); } }
-/* a big soft quote mark behind the words, not a glyph sitting above them.
-   Set in the serif, so it is a real curled quote rather than a pair of slabs. */
+/* a big soft quote mark behind the words, not a glyph sitting above them */
 .voice::after { content: "\201D"; position: absolute; top: -.02em; right: .08em; font-size: 7.5rem; line-height: 1;
   font-family: var(--quote-face); font-weight: 500; color: var(--orange); opacity: .11; pointer-events: none; }
 /* The quote is the one thing on the card worth reading, so it gets its own face.
-   Montserrat is geometric and wide - in a 290px card it only holds four words a line, which
-   made every quote six lines deep and the whole row look like filler. Newsreader is a text
-   serif drawn for screens: narrower, so the measure holds eight or nine words, and it reads
-   as a person talking rather than as interface copy. The sans stays on the name underneath,
-   which is the ordinary editorial pairing - quote in serif, attribution in sans. */
+   Montserrat is geometric and wide - in a 290px card it only held four words a line, which
+   made every quote six lines deep and the whole row look like filler. DM Sans is the same
+   kind of shape, so the section still belongs to the site, but drawn narrow enough that the
+   measure holds seven or eight words. Size and leading are what was picked off the
+   comparison page, not guessed: 17.3px at 1440, scaling down to 16px on a phone. */
 .voice blockquote { order: 1; margin: 0; position: relative; z-index: 1;
-  font-family: var(--quote-face); font-size: clamp(1.1rem, 1.35vw, 1.2rem);
+  font-family: var(--quote-face); font-size: clamp(1rem, 1.2vw, 1.08rem);
   line-height: 1.5; letter-spacing: -.003em; color: var(--ink); text-wrap: pretty; }
 .voice-by { order: 2; display: flex; align-items: center; gap: 14px;
   margin-top: auto; padding-top: clamp(16px, 1.8vw, 20px); border-top: 1px solid var(--line); }
