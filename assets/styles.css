@@ -1634,48 +1634,39 @@ main > section.clients-strip { padding: 56px 0 60px; background: #faf9f7; border
 /* ===== What customers say =====
    Built by site.js from the TESTIMONIALS list; nothing renders while that list is empty.
    One card per quote, two abreast once there is room, so a single quote still looks deliberate. */
-.voices-sec { padding: clamp(64px, 8vw, 110px) 0; background: var(--paper); }
+/* Sized to sit inside one screen: heading plus a single row of cards, no scrolling to see the lot. */
+.voices-sec { padding: clamp(48px, 5vw, 68px) 0; background: var(--paper); }
 .voices-sec .head { grid-template-columns: 1fr; margin-bottom: clamp(28px, 4vw, 44px); }
 /* each section scopes this for itself, the same way #cities, #impact and #partners do */
 .voices-sec h2 .hl { display: block; }
-/* The first quote leads at full width and larger type, the rest follow beneath it two abreast.
-   Three equal rows read as a table; giving one of them the floor reads as a designed page, and it
-   also means the strongest quote can be put first and actually land. The 3px orange-to-teal bar is
+/* One row of three, so the whole section lands inside a single screen. The 3px orange-to-teal bar is
    the same device the service boxes use, so these belong to the same site. */
-.voices { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: 1fr; }
-@media (min-width: 880px) {
-  .voices { grid-template-columns: 1fr 1fr; }
-  .voice:first-child { grid-column: 1 / -1; }
-}
+.voices { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 880px) { .voices { grid-template-columns: repeat(3, 1fr); } }
 .voice { position: relative; overflow: hidden; display: flex; flex-direction: column;
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: 0 18px 44px -30px rgba(7,6,11,.45);
-  padding: clamp(26px, 3vw, 44px); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
+  padding: clamp(22px, 2.2vw, 30px); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
 .voice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
   background: linear-gradient(90deg, var(--orange), var(--teal)); }
 @media (hover: hover) { .voice:hover { transform: translateY(-3px); box-shadow: 0 26px 56px -30px rgba(7,6,11,.5); } }
 /* a big soft quote mark behind the words, not a glyph sitting above them */
-.voice::after { content: "\201D"; position: absolute; top: -.16em; right: .12em; font-size: 9rem; line-height: 1;
+.voice::after { content: "\201D"; position: absolute; top: -.14em; right: .1em; font-size: 6rem; line-height: 1;
   font-weight: 800; color: var(--orange); opacity: .1; pointer-events: none; }
 .voice blockquote { order: 1; margin: 0; position: relative; z-index: 1;
   font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.62; color: var(--ink); text-wrap: pretty; }
-/* the lead quote gets a measure, so it reads as a pull quote rather than a wide ribbon of text */
-.voice:first-child blockquote { font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.45; font-weight: 500; max-width: 30ch; }
 .voice-by { order: 2; display: flex; align-items: center; gap: 14px;
-  margin-top: clamp(22px, 2.4vw, 32px); padding-top: clamp(18px, 2vw, 24px); border-top: 1px solid var(--line); }
+  margin-top: auto; padding-top: clamp(16px, 1.8vw, 20px); border-top: 1px solid var(--line); }
 .voice-ava { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
   background: var(--orange-soft); color: var(--orange-300); font-weight: 700; font-size: .86rem; letter-spacing: .04em; }
 /* a photograph when there is one, initials when there is not - same circle either way */
-.voice-ava-img { object-fit: cover; object-position: 50% 25%; background: var(--line); }
+/* the crops are head-and-shoulders squares, so bias upward to put the face in the circle */
+.voice-ava-img { object-fit: cover; object-position: 50% 30%; background: var(--line); }
 .voice-who { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; min-width: 0; }
 .voice-who b { font-weight: 700; }
 .voice-who > span { font-size: .9rem; color: var(--muted); }
 .voice-logo { max-height: 22px; max-width: 96px; width: auto; object-fit: contain; margin-top: 6px; }
-/* on a phone every card is the same width, so the lead quote drops to the body size */
-@media (max-width: 879px) {
-  .voice:first-child blockquote { font-size: clamp(1.1rem, 4vw, 1.3rem); max-width: none; }
-  .voice::after { font-size: 6.5rem; }
-}
+@media (max-width: 879px) { .voice::after { font-size: 5rem; } }
 .pt-cards .pt-logo.is-wide img { max-height: 64px; } .pt-cards .pt-logo img { max-width: 100%; max-height: 58px; width: auto; height: auto !important; object-fit: contain; }
 
 /* ===== Shared: a section that fills one screen on desktop ===== */

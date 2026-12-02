@@ -231,11 +231,13 @@ const TESTIMONIALS = [
     quote: 'Petrol was costing me about six thousand a month. Charging comes to under a thousand, and I keep that difference every single month.',
     name:  'Rider name',
     role:  'Delivery rider, Coimbatore',
+    photo: 'img/real/customers/faces/rider-01.webp',
   },
   {
     quote: 'I had another electric bike before this and waiting for a part cost me a week off the road. Here they collected it the same evening and I was back out next morning.',
     name:  'Rider name',
     role:  'Delivery rider, Chennai',
+    photo: 'img/real/customers/faces/rider-03.webp',
   },
   {
     quote: 'Across sixty EVs we are saving close to three lakh a month on fuel alone, and when one goes down their team is on site the same day.',
