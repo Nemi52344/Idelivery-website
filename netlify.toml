@@ -33,10 +33,27 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# No cache rules here on purpose. The image filenames carry no content hash
-# (img/team/vijay.jpg keeps its name when the photo changes), so a long
-# immutable cache would leave old pictures on people's screens for months.
-# Netlify's defaults revalidate, which is what this site wants.
+# Images are cached for a week.
+#
+# This used to say "no cache rules on purpose", because the filenames carry no
+# content hash and a long immutable cache would leave old pictures on screens
+# for months. That reasoning was sound but the cost was being paid on every
+# visit: Netlify's default makes the browser revalidate each image, so a
+# returning visitor spent a network round-trip per image before seeing any of
+# them - fifteen of them on the home page, on a phone, in India.
+#
+# A week is the compromise. Photographs on a marketing site change a few times
+# a year, so the stale window is almost never reached; when it is reached the
+# visitor sees a week-old picture, not a broken one.
+#
+# IF A CHANGED IMAGE MUST APPEAR AT ONCE: give it a new filename and update the
+# reference. The responsive variants are already named by width
+# (hero-convoy-1400.webp), so bumping to a new name is normal practice here,
+# not a workaround.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
 
 # ---------------------------------------------------------------------------
 # TEMPORARY: keep the site out of search results.

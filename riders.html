@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css"><link rel="preload" as="image" imagesrcset="img/riders-hero-900.webp 900w, img/riders-hero-1400.webp 1400w, img/riders-hero-1900.webp 1900w" imagesizes="(min-width: 880px) 70vw, 100vw" fetchpriority="high">
+
 </head>
 <body>
 <header class="site-header"></header>
@@ -18,7 +19,7 @@
 <main>
   <!-- 1. Hero + rider numbers -->
   <section class="hero-full riders-hero">
-    <div class="hero-full-media"><img src="img/riders-hero.jpg" alt="A smiling rider on an iDelivery EV on a city street" fetchpriority="high"></div>
+    <div class="hero-full-media"><img src="img/riders-hero-1400.webp" alt="A smiling rider on an iDelivery EV on a city street" fetchpriority="high" srcset="img/riders-hero-900.webp 900w, img/riders-hero-1400.webp 1400w, img/riders-hero-1900.webp 1900w" sizes="(min-width: 880px) 70vw, 100vw" width="1400" height="782" decoding="async"></div>
     <div class="wrap hero-full-inner">
       <h1 class="display">Earn more.<br><span class="outline">Worry less.</span></h1>
       <p class="lead">One fixed rent. No petrol bills.</p>
@@ -37,22 +38,22 @@
       </div>
       <div class="sboxes rcards">
         <div class="sbox rcard reveal">
-          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/rider-handover.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span>
+          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/rider-handover-500.webp" alt="" loading="lazy" style="object-position:50% 60%" srcset="img/rider-handover-500.webp 500w, img/rider-handover-800.webp 800w" sizes="(min-width: 880px) 290px, 45vw" width="500" height="376" decoding="async"></span>
           <span class="sbox-top"><span class="sbox-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M19 4l2 2"/></svg></span><span class="sbox-n">01</span></span>
           <span class="sbox-body"><b>A ready EV</b><span class="sbox-t">Charged, checked and ready when you are.</span></span>
         </div>
         <div class="sbox rcard reveal d1">
-          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/rider-workshop.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span>
+          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/rider-workshop-500.webp" alt="" loading="lazy" style="object-position:50% 60%" srcset="img/rider-workshop-500.webp 500w, img/rider-workshop-800.webp 800w" sizes="(min-width: 880px) 290px, 45vw" width="500" height="376" decoding="async"></span>
           <span class="sbox-top"><span class="sbox-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span class="sbox-n">02</span></span>
           <span class="sbox-body"><b>Maintenance</b><span class="sbox-t">Scheduled maintenance in all five cities. Damage is charged.</span></span>
         </div>
         <div class="sbox rcard reveal d2">
-          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/real/handover-dindigul.jpg" alt="" loading="lazy" style="object-position:62% 60%"></span>
+          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/real/handover-dindigul-500.webp" alt="" loading="lazy" style="object-position:62% 60%" srcset="img/real/handover-dindigul-500.webp 500w, img/real/handover-dindigul-800.webp 800w" sizes="(min-width: 880px) 290px, 45vw" width="500" height="416" decoding="async"></span>
           <span class="sbox-top"><span class="sbox-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="sbox-n">03</span></span>
           <span class="sbox-body"><b>Paperwork done</b><span class="sbox-t">Bring your licence. We handle the rest.</span></span>
         </div>
         <div class="sbox rcard reveal d3">
-          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/real/rider-app.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span>
+          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/real/rider-app-500.webp" alt="" loading="lazy" style="object-position:50% 60%" srcset="img/real/rider-app-500.webp 500w, img/real/rider-app-800.webp 800w" sizes="(min-width: 880px) 290px, 45vw" width="500" height="624" decoding="async"></span>
           <span class="sbox-top"><span class="sbox-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sbox-n">04</span></span>
           <span class="sbox-body"><b>Safe on every ride</b><span class="sbox-t">We can see your ride, and help is a call away.</span></span>
         </div>

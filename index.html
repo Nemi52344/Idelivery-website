@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Montserrat:wght@300;400;500;600;700;800&family=Sora:wght@800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-convoy.jpg">
+<link rel="preload" as="image" imagesrcset="img/hero-convoy-900.webp 900w, img/hero-convoy-1400.webp 1400w, img/hero-convoy-1900.webp 1900w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/vendor/leaflet-1.9.4.min.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -20,7 +20,7 @@
 <main>
   <!-- 1. Hero + impact numbers -->
   <section class="hero-full">
-    <div class="hero-full-media"><img src="img/hero-convoy.jpg" alt="A convoy of iDelivery EVs riding down a city road at golden hour" fetchpriority="high"></div>
+    <div class="hero-full-media"><img src="img/hero-convoy-1400.webp" alt="A convoy of iDelivery EVs riding down a city road at golden hour" fetchpriority="high" srcset="img/hero-convoy-900.webp 900w, img/hero-convoy-1400.webp 1400w, img/hero-convoy-1900.webp 1900w" sizes="100vw" width="1400" height="788" decoding="async"></div>
     <div class="wrap hero-full-inner">
       <h1 class="display home-h1"><span class="soft">Electric mobility,</span><br><span class="pop">simplified.</span></h1>
       <p class="lead">Electric two-wheelers for delivery riders and fleets. Rent one, lease a fleet or buy outright.</p>
@@ -40,21 +40,21 @@
       </div>
       <div class="sboxes">
         <button class="sbox reveal" type="button" data-open="svc-rent" aria-haspopup="dialog">
-          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/rider-banner.jpg" alt="" loading="lazy" style="object-position:45% 30%"></span>
+          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/rider-banner-800.webp" alt="" loading="lazy" style="object-position:45% 30%" srcset="img/rider-banner-500.webp 500w, img/rider-banner-800.webp 800w" sizes="(min-width: 880px) 400px, 92vw" width="800" height="1066" decoding="async"></span>
           <span class="sbox-top"><span class="sbox-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M19 4l2 2"/></svg></span><span class="sbox-n">01</span></span>
           <span class="sbox-body"><b>EV rental</b>
           <span class="sbox-t">One rider, one EV. From &#8377;200 a day. Bring your licence and ride today.</span>
           <span class="sbox-more">View details <i aria-hidden="true">+</i></span></span>
         </button>
         <button class="sbox reveal d1" type="button" data-open="svc-lease" aria-haspopup="dialog">
-          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/fleet-riders.jpg" alt="" loading="lazy" style="object-position:40% 45%"></span>
+          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/fleet-riders-800.webp" alt="" loading="lazy" style="object-position:40% 45%" srcset="img/fleet-riders-500.webp 500w, img/fleet-riders-800.webp 800w" sizes="(min-width: 880px) 400px, 92vw" width="800" height="450" decoding="async"></span>
           <span class="sbox-top"><span class="sbox-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span class="sbox-n">02</span></span>
           <span class="sbox-body"><b>EV leasing</b>
           <span class="sbox-t">A fleet on a monthly bill. You never buy the EVs; scheduled maintenance included.</span>
           <span class="sbox-more">View details <i aria-hidden="true">+</i></span></span>
         </button>
         <button class="sbox reveal d2" type="button" data-open="svc-bulk" aria-haspopup="dialog">
-          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/bulk-lineup.jpg" alt="" loading="lazy" style="object-position:50% 72%"></span>
+          <span class="sbox-art art-photo" aria-hidden="true"><img src="img/bulk-lineup-800.webp" alt="" loading="lazy" style="object-position:50% 72%" srcset="img/bulk-lineup-500.webp 500w, img/bulk-lineup-800.webp 800w" sizes="(min-width: 880px) 400px, 92vw" width="800" height="460" decoding="async"></span>
           <span class="sbox-top"><span class="sbox-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="sbox-n">03</span></span>
           <span class="sbox-body"><b>Own your fleet</b>
           <span class="sbox-t">You buy the EVs outright. They go on your books, our teams on call.</span>
@@ -65,7 +65,7 @@
 
     <dialog class="smodal" id="svc-rent" aria-labelledby="svc-rent-t" data-lenis-prevent>
       <div class="smodal-media">
-        <img src="img/rider-portrait.jpg" alt="A rider standing beside the iDelivery EV" loading="lazy" style="object-position:50% 30%">
+        <img src="img/rider-portrait-800.webp" alt="A rider standing beside the iDelivery EV" loading="lazy" style="object-position:50% 30%" srcset="img/rider-portrait-500.webp 500w, img/rider-portrait-800.webp 800w" sizes="(min-width: 880px) 400px, 92vw" width="800" height="1066" decoding="async">
         <div class="smodal-cap"><span class="sm-tag">01 · EV rental</span><h3 id="svc-rent-t">Your EV, ready today.</h3></div>
       </div>
       <button class="smodal-x" type="button" data-close aria-label="Close">×</button>
@@ -86,7 +86,7 @@
 
     <dialog class="smodal" id="svc-lease" aria-labelledby="svc-lease-t" data-lenis-prevent>
       <div class="smodal-media">
-        <img src="img/fleet-riders-wide.jpg" alt="Riders lined up on leased iDelivery EVs at a hub" loading="lazy" style="object-position:40% 50%">
+        <img src="img/fleet-riders-wide-1400.webp" alt="Riders lined up on leased iDelivery EVs at a hub" loading="lazy" style="object-position:40% 50%" srcset="img/fleet-riders-wide-900.webp 900w, img/fleet-riders-wide-1400.webp 1400w, img/fleet-riders-wide-1900.webp 1900w" sizes="100vw" width="1400" height="788" decoding="async">
         <div class="smodal-cap"><span class="sm-tag">02 · EV leasing</span><h3 id="svc-lease-t">Lease a fleet. Lose the hassle.</h3></div>
       </div>
       <button class="smodal-x" type="button" data-close aria-label="Close">×</button>
@@ -107,7 +107,7 @@
 
     <dialog class="smodal" id="svc-bulk" aria-labelledby="svc-bulk-t" data-lenis-prevent>
       <div class="smodal-media">
-        <img src="img/real/india-post-rider.jpg" alt="An India Post rider on her new iDelivery EV, with her team around her" loading="lazy" style="object-position:50% 34%">
+        <img src="img/real/india-post-rider-800.webp" alt="An India Post rider on her new iDelivery EV, with her team around her" loading="lazy" style="object-position:50% 34%" srcset="img/real/india-post-rider-500.webp 500w, img/real/india-post-rider-800.webp 800w" sizes="(min-width: 880px) 400px, 92vw" width="800" height="1000" decoding="async">
         <div class="smodal-cap"><span class="sm-tag">03 · Own your fleet</span><h3 id="svc-bulk-t">The fleet is yours. Our teams keep it moving.</h3></div>
       </div>
       <button class="smodal-x" type="button" data-close aria-label="Close">×</button>
@@ -178,7 +178,7 @@
 
   <!-- 7. CO2 cut -->
   <section id="impact" class="co2-sec">
-    <img class="co2-bg" src="img/cleaner-air-riders.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="co2-bg" src="img/cleaner-air-riders-1400.webp" alt="" aria-hidden="true" loading="lazy" srcset="img/cleaner-air-riders-900.webp 900w, img/cleaner-air-riders-1400.webp 1400w, img/cleaner-air-riders-1900.webp 1900w" sizes="100vw" width="1400" height="594" decoding="async">
     <div class="wrap co2-grid">
       <div class="reveal">
         <h2><span class="hl">Less CO₂,</span><span class="hl accent">every single day.</span></h2>

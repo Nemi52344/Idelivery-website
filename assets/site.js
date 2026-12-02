@@ -231,25 +231,25 @@ const TESTIMONIALS = [
     quote: 'I ride about 80 km a day and still come home with charge left. I plug it in at night and it is ready before my first order.',
     name:  'Mughileshwaran',
     role:  'Delivery rider, Coimbatore',
-    photo: 'img/real/customers/faces/rider-01.webp',
+    photo: 'img/real/customers/faces/rider-01-128.webp',
   },
   {
     quote: 'Charging costs me very little, and it is the same every week. I know what I am taking home before I start the day.',
     name:  'Nandhakumar',
     role:  'Delivery rider, Chennai',
-    photo: 'img/real/customers/faces/rider-02.webp',
+    photo: 'img/real/customers/faces/rider-02-128.webp',
   },
   {
     quote: 'Something went wrong with the bike one evening. They had it back with me the next morning, so I did not lose a day of work.',
     name:  'Rajashekar',
     role:  'Delivery rider, Bengaluru',
-    photo: 'img/real/customers/faces/rider-03.webp',
+    photo: 'img/real/customers/faces/rider-03-128.webp',
   },
   {
     quote: 'I paid the down payment and the first week up front, and rode out the same day. Servicing is in the rent, so there is one payment to plan for.',
     name:  'Kavin S',
     role:  'Delivery rider, Coimbatore',
-    photo: 'img/real/customers/faces/rider-04.webp',
+    photo: 'img/real/customers/faces/rider-04-128.webp',
   },
 ];
 
@@ -297,7 +297,7 @@ if (VOICES.length) {
             // who said it comes first in the markup, so the list reads as a list of people
             '<div class="voice-by">' +
               (t.photo
-                ? `<img class="voice-ava voice-ava-img" src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy">`
+                ? `<img class="voice-ava voice-ava-img" src="${esc(t.photo)}" alt="${esc(t.name)}" width="128" height="128" loading="lazy" decoding="async">`
                 : `<span class="voice-ava" aria-hidden="true">${esc(initials(t.name))}</span>`) +
               `<span class="voice-who"><b>${esc(t.name)}</b><span>${esc(t.role)}</span>` +
               (t.logo ? `<img class="voice-logo" src="img/clients/${esc(t.logo)}" alt="" loading="lazy">` : '') +
