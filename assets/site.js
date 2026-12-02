@@ -213,6 +213,19 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // below is a label, not a person. That is deliberate: an invented name like "Ramesh Kumar, rider,
 // Coimbatore" reads as a real endorsement to every visitor, and there is no such rider. Swap the
 // quotes for what people actually said, put their real names in, and delete this comment.
+//
+// Add `photo:` to show a face instead of initials, e.g.
+//   photo: 'img/real/customers/handover-01.jpg'
+// and the circle becomes that photograph. It is left off while the quotes are placeholders on
+// purpose. Initials beside words nobody said are plainly unfinished; a real rider's face beside
+// them says that identifiable person told us this, which is a different thing entirely and not
+// something to publish by accident. Pair each face with that same person's quote and their
+// agreement to both, then add it.
+//
+// Rider photographs already in the repo, if the person in them is the one being quoted:
+//   img/real/customers/handover-01.jpg  …-02  …-03  …-04   (1050x1400, currently unused)
+//   img/real/india-post-rider.jpg                          (also used on the home page)
+//   img/rider-portrait.jpg                                 (also used on the home page)
 const TESTIMONIALS = [
   {
     quote: 'Petrol was costing me about six thousand a month. Charging comes to under a thousand, and I keep that difference every single month.',
@@ -274,7 +287,9 @@ if (VOICES.length) {
           `<li class="voice reveal${i ? ' d' + Math.min(i, 3) : ''}">` +
             // who said it comes first in the markup, so the list reads as a list of people
             '<div class="voice-by">' +
-              `<span class="voice-ava" aria-hidden="true">${esc(initials(t.name))}</span>` +
+              (t.photo
+                ? `<img class="voice-ava voice-ava-img" src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy">`
+                : `<span class="voice-ava" aria-hidden="true">${esc(initials(t.name))}</span>`) +
               `<span class="voice-who"><b>${esc(t.name)}</b><span>${esc(t.role)}</span>` +
               (t.logo ? `<img class="voice-logo" src="img/clients/${esc(t.logo)}" alt="" loading="lazy">` : '') +
               '</span>' +
