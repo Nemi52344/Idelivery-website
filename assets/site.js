@@ -228,21 +228,28 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 //   img/rider-portrait.jpg                                 (also used on the home page)
 const TESTIMONIALS = [
   {
-    quote: 'Petrol was costing me about six thousand a month. Charging comes to under a thousand, and I keep that difference every single month.',
+    quote: 'Petrol was six thousand a month. Charging is under a thousand, and I keep the difference.',
     name:  'Rider name',
     role:  'Delivery rider, Coimbatore',
     photo: 'img/real/customers/faces/rider-01.webp',
   },
   {
-    quote: 'I had another electric bike before this and waiting for a part cost me a week off the road. Here they collected it the same evening and I was back out next morning.',
+    quote: 'My last electric bike sat a week waiting for a part. They collected this one in the evening and I rode out next morning.',
     name:  'Rider name',
     role:  'Delivery rider, Chennai',
+    photo: 'img/real/customers/faces/rider-02.webp',
+  },
+  {
+    quote: 'It is charged and checked when I start. I have not missed a shift because of the bike.',
+    name:  'Rider name',
+    role:  'Delivery rider, Bengaluru',
     photo: 'img/real/customers/faces/rider-03.webp',
   },
   {
-    quote: 'Across sixty EVs we are saving close to three lakh a month on fuel alone, and when one goes down their team is on site the same day.',
-    name:  'Contact name',
-    role:  'Head of Operations, Company',
+    quote: 'No loan and no down payment. I pay weekly, the same week my payout lands.',
+    name:  'Rider name',
+    role:  'Delivery rider, Coimbatore',
+    photo: 'img/real/customers/faces/rider-04.webp',
   },
 ];
 
@@ -281,8 +288,8 @@ if (VOICES.length) {
     sec.innerHTML =
       '<div class="wrap">' +
         '<div class="head reveal"><div>' +
-          '<p class="pt-label">What customers say</p>' +
-          '<h2><span class="hl">Trusted by the teams</span><span class="hl accent">that move India.</span></h2>' +
+          '<p class="pt-label">What riders say</p>' +
+          '<h2><span class="hl">The riders who</span><span class="hl accent">move India.</span></h2>' +
         '</div></div>' +
         '<ul class="voices">' +
         VOICES.map((t, i) =>
