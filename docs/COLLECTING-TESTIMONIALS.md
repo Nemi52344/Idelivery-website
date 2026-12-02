@@ -88,3 +88,28 @@ us, and the logo makes it look like it is.
 
 Keep the signed-off originals somewhere the team can find them, so anyone can
 check later what was agreed.
+
+## The four riders already photographed
+
+`img/real/customers/handover-01…04.jpg` are real riders at collection, taken
+around the same day. They are not used anywhere on the site now — the section
+they were in was removed — but they are the obvious first four to approach,
+because we already have the photograph.
+
+**The registration is legible on the plate in each of the four shots.** Read it
+off the image, look it up in the delivery or service records, and that gives the
+rider the bike went to and a number to call. The numbers run close together, so
+it looks like one batch on one day, which should make the lookup quick.
+
+Deliberately not written down here: this repository is public, and a vehicle
+registration plus a photograph identifies a specific person. Take the numbers
+from the images when you need them and keep them in your own records.
+
+That turns this from "go and find some riders" into four phone calls. Each one
+can supply the quote and the consent for the photograph we already hold, in the
+same conversation. Once you have both, add `photo:` alongside the quote in
+`TESTIMONIALS` and that rider appears with their own face.
+
+One thing to settle before publishing these particular photographs: the plate is
+readable in all four. On a 46px avatar it is invisible, but if any of them is
+ever used at a larger size, decide whether it should be blurred first.
