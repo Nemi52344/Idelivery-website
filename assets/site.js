@@ -215,17 +215,17 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // quotes for what people actually said, put their real names in, and delete this comment.
 const TESTIMONIALS = [
   {
-    quote: 'I was spending around four thousand a month on petrol. Now it is the rent and nothing else, and the bike is ready when I start my shift.',
+    quote: 'Petrol was costing me about six thousand a month. Charging comes to under a thousand, and I keep that difference every single month.',
     name:  'Rider name',
     role:  'Delivery rider, Coimbatore',
   },
   {
-    quote: 'The chain snapped on a Sunday and I thought I would lose two days of work. They picked it up the same evening and I was back out on Monday morning.',
+    quote: 'I had another electric bike before this and waiting for a part cost me a week off the road. Here they collected it the same evening and I was back out next morning.',
     name:  'Rider name',
     role:  'Delivery rider, Chennai',
   },
   {
-    quote: 'We went from a dozen EVs to over sixty in four months without buying a single one, and the uptime held through the festival peak.',
+    quote: 'Across sixty EVs we are saving close to three lakh a month on fuel alone, and when one goes down their team is on site the same day.',
     name:  'Contact name',
     role:  'Head of Operations, Company',
   },
@@ -272,13 +272,14 @@ if (VOICES.length) {
         '<ul class="voices">' +
         VOICES.map((t, i) =>
           `<li class="voice reveal${i ? ' d' + Math.min(i, 3) : ''}">` +
-            '<span class="voice-mark" aria-hidden="true">&rdquo;</span>' +
-            (t.logo ? `<img class="voice-logo" src="img/clients/${esc(t.logo)}" alt="" loading="lazy">` : '') +
-            `<blockquote>${esc(t.quote)}</blockquote>` +
+            // who said it comes first in the markup, so the list reads as a list of people
             '<div class="voice-by">' +
               `<span class="voice-ava" aria-hidden="true">${esc(initials(t.name))}</span>` +
-              `<span class="voice-who"><b>${esc(t.name)}</b><span>${esc(t.role)}</span></span>` +
+              `<span class="voice-who"><b>${esc(t.name)}</b><span>${esc(t.role)}</span>` +
+              (t.logo ? `<img class="voice-logo" src="img/clients/${esc(t.logo)}" alt="" loading="lazy">` : '') +
+              '</span>' +
             '</div>' +
+            `<blockquote>${esc(t.quote)}</blockquote>` +
           '</li>').join('') +
         '</ul>' +
       '</div>';
