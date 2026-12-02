@@ -1,6 +1,6 @@
 # Collecting testimonials
 
-For the "What customers say" section on the home page. The section is already
+For the "What riders say" section on the home page. The section is already
 built — it appears as soon as there is something in the `TESTIMONIALS` list in
 `assets/site.js`, and stays hidden while that list is empty.
 

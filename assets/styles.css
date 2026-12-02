@@ -23,6 +23,10 @@
   --max: 1280px;
   --ease: cubic-bezier(.2,.7,.2,1);
   --grad: linear-gradient(90deg, var(--teal), var(--orange));
+  /* One exception to Montserrat-only: words somebody actually said. Loaded on index.html,
+     the only page that carries the quotes. The local fallbacks are text serifs too, so a
+     blocked webfont degrades to something of the same shape rather than to the sans. */
+  --quote-face: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1647,15 +1651,23 @@ main > section.clients-strip { padding: 56px 0 60px; background: #faf9f7; border
 .voice { position: relative; overflow: hidden; display: flex; flex-direction: column;
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: 0 18px 44px -30px rgba(7,6,11,.45);
-  padding: clamp(22px, 2.2vw, 30px); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
+  padding: clamp(20px, 2vw, 26px); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
 .voice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
   background: linear-gradient(90deg, var(--orange), var(--teal)); }
 @media (hover: hover) { .voice:hover { transform: translateY(-3px); box-shadow: 0 26px 56px -30px rgba(7,6,11,.5); } }
-/* a big soft quote mark behind the words, not a glyph sitting above them */
-.voice::after { content: "\201D"; position: absolute; top: -.14em; right: .1em; font-size: 6rem; line-height: 1;
-  font-weight: 800; color: var(--orange); opacity: .1; pointer-events: none; }
+/* a big soft quote mark behind the words, not a glyph sitting above them.
+   Set in the serif, so it is a real curled quote rather than a pair of slabs. */
+.voice::after { content: "\201D"; position: absolute; top: -.02em; right: .08em; font-size: 7.5rem; line-height: 1;
+  font-family: var(--quote-face); font-weight: 500; color: var(--orange); opacity: .11; pointer-events: none; }
+/* The quote is the one thing on the card worth reading, so it gets its own face.
+   Montserrat is geometric and wide - in a 290px card it only holds four words a line, which
+   made every quote six lines deep and the whole row look like filler. Newsreader is a text
+   serif drawn for screens: narrower, so the measure holds eight or nine words, and it reads
+   as a person talking rather than as interface copy. The sans stays on the name underneath,
+   which is the ordinary editorial pairing - quote in serif, attribution in sans. */
 .voice blockquote { order: 1; margin: 0; position: relative; z-index: 1;
-  font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.62; color: var(--ink); text-wrap: pretty; }
+  font-family: var(--quote-face); font-size: clamp(1.1rem, 1.35vw, 1.2rem);
+  line-height: 1.5; letter-spacing: -.003em; color: var(--ink); text-wrap: pretty; }
 .voice-by { order: 2; display: flex; align-items: center; gap: 14px;
   margin-top: auto; padding-top: clamp(16px, 1.8vw, 20px); border-top: 1px solid var(--line); }
 .voice-ava { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
@@ -1664,8 +1676,9 @@ main > section.clients-strip { padding: 56px 0 60px; background: #faf9f7; border
 /* the crops are head-and-shoulders squares, so bias upward to put the face in the circle */
 .voice-ava-img { object-fit: cover; object-position: 50% 30%; background: var(--line); }
 .voice-who { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; min-width: 0; }
-.voice-who b { font-weight: 700; }
-.voice-who > span { font-size: .9rem; color: var(--muted); }
+/* smaller than the quote on purpose: the words carry the card, the name signs it */
+.voice-who b { font-weight: 700; font-size: .93rem; letter-spacing: -.005em; }
+.voice-who > span { font-size: .82rem; color: var(--muted); }
 .voice-logo { max-height: 22px; max-width: 96px; width: auto; object-fit: contain; margin-top: 6px; }
 @media (max-width: 879px) { .voice::after { font-size: 5rem; } }
 .pt-cards .pt-logo.is-wide img { max-height: 64px; } .pt-cards .pt-logo img { max-width: 100%; max-height: 58px; width: auto; height: auto !important; object-fit: contain; }

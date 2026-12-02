@@ -228,25 +228,25 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 //   img/rider-portrait.jpg                                 (also used on the home page)
 const TESTIMONIALS = [
   {
-    quote: 'Petrol was six thousand a month. Charging is under a thousand, and I keep the difference.',
+    quote: 'I do about 110 km a day on one charge, and there is still battery left when I park. I charge at night and forget about it.',
     name:  'Rider name',
     role:  'Delivery rider, Coimbatore',
     photo: 'img/real/customers/faces/rider-01.webp',
   },
   {
-    quote: 'My last electric bike sat a week waiting for a part. They collected this one in the evening and I rode out next morning.',
+    quote: 'Petrol was ₹6,000 a month. Charging comes to about ₹900 for the same running, and I keep the difference.',
     name:  'Rider name',
     role:  'Delivery rider, Chennai',
     photo: 'img/real/customers/faces/rider-02.webp',
   },
   {
-    quote: 'It is charged and checked when I start. I have not missed a shift because of the bike.',
+    quote: 'My last e-bike waited a week for a part. They picked this one up in the evening and I rode out the next morning.',
     name:  'Rider name',
     role:  'Delivery rider, Bengaluru',
     photo: 'img/real/customers/faces/rider-03.webp',
   },
   {
-    quote: 'No loan and no down payment. I pay weekly, the same week my payout lands.',
+    quote: 'The down payment and my first week, and I rode out the same day. Servicing is inside the rent, so I plan for one payment.',
     name:  'Rider name',
     role:  'Delivery rider, Coimbatore',
     photo: 'img/real/customers/faces/rider-04.webp',
