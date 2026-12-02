@@ -208,13 +208,27 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 //   role  : their title and company, e.g. 'Head of Operations, Zepto'
 //   logo  : optional filename in img/clients/ - see CLIENTS below for what exists
 // ---------------------------------------------------------------------------
+// PLACEHOLDER CONTENT — replace before this goes live.
+// The quote text is written to the right length so the layout reads true, but every name and role
+// below is a label, not a person. That is deliberate: an invented name like "Ramesh Kumar, rider,
+// Coimbatore" reads as a real endorsement to every visitor, and there is no such rider. Swap the
+// quotes for what people actually said, put their real names in, and delete this comment.
 const TESTIMONIALS = [
-  // {
-  //   quote: 'iDelivery had forty riders on the road for us inside a fortnight, and kept them running through the festival peak.',
-  //   name:  'Full Name',
-  //   role:  'Head of Operations, Company',
-  //   logo:  'zepto.svg',
-  // },
+  {
+    quote: 'I was spending around four thousand a month on petrol. Now it is the rent and nothing else, and the bike is ready when I start my shift.',
+    name:  'Rider name',
+    role:  'Delivery rider, Coimbatore',
+  },
+  {
+    quote: 'The chain snapped on a Sunday and I thought I would lose two days of work. They picked it up the same evening and I was back out on Monday morning.',
+    name:  'Rider name',
+    role:  'Delivery rider, Chennai',
+  },
+  {
+    quote: 'We went from a dozen EVs to over sixty in four months without buying a single one, and the uptime held through the festival peak.',
+    name:  'Contact name',
+    role:  'Head of Operations, Company',
+  },
 ];
 
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
@@ -232,6 +246,17 @@ const VOICES = TESTIMONIALS.length ? TESTIMONIALS : (previewVoices ? [
     name: 'Contact name', role: 'Head of Operations, Company', logo: 'zepto.svg' },
 ] : []);
 
+// Shouts if the placeholder attributions are still in place. Cheap insurance: anyone who opens the
+// console on the live site sees it immediately, and so does any automated check that reads console
+// errors. Delete nothing here - it goes quiet by itself once the names are real.
+const PLACEHOLDER_NAMES = ['Rider name', 'Contact name', 'Full Name'];
+const unfinished = VOICES.filter(t => PLACEHOLDER_NAMES.includes(t.name));
+if (unfinished.length && !previewVoices) {
+  console.warn(
+    '[iDelivery] ' + unfinished.length + ' of ' + VOICES.length + ' testimonials still carry placeholder names ' +
+    'and should not be public. Replace them in TESTIMONIALS in assets/site.js.'
+  );
+}
 if (VOICES.length) {
   const anchor = document.querySelector('#partners');
   if (anchor) {
