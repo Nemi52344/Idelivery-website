@@ -113,3 +113,21 @@ same conversation. Once you have both, add `photo:` alongside the quote in
 One thing to settle before publishing these particular photographs: the plate is
 readable in all four. On a 46px avatar it is invisible, but if any of them is
 ever used at a larger size, decide whether it should be blurred first.
+
+## Status, 2 December 2026
+
+The four names are on the site: Mughileshwaran (Coimbatore), Nandhakumar
+(Chennai), Rajashekar (Bengaluru) and Kavin S (Coimbatore), each with the face
+crop from their handover photograph.
+
+**The wording is still ours, not theirs.** The quotes were written here as
+stand-ins and the names were added afterwards, so no rider has yet said these
+sentences or agreed to the photograph. Two things close that gap, and they can
+happen in one phone call each: read the rider the line that sits under their
+name and ask whether it is true for them, changing it to their own words where
+it is not; and ask whether the photograph can be used. Save the reply. The
+forwardable message above is written for exactly this.
+
+Until then the section is accurate in substance - the numbers are real - but it
+puts words in named people's mouths, which is the one thing this file was
+written to prevent.

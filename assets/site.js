@@ -229,25 +229,25 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TESTIMONIALS = [
   {
     quote: 'I do about 110 km a day on one charge, and there is still battery left when I park. I charge at night and forget about it.',
-    name:  'Rider name',
+    name:  'Mughileshwaran',
     role:  'Delivery rider, Coimbatore',
     photo: 'img/real/customers/faces/rider-01.webp',
   },
   {
     quote: 'Petrol was ₹6,000 a month. Charging comes to about ₹900 for the same running, and I keep the difference.',
-    name:  'Rider name',
+    name:  'Nandhakumar',
     role:  'Delivery rider, Chennai',
     photo: 'img/real/customers/faces/rider-02.webp',
   },
   {
     quote: 'My last e-bike waited a week for a part. They picked this one up in the evening and I rode out the next morning.',
-    name:  'Rider name',
+    name:  'Rajashekar',
     role:  'Delivery rider, Bengaluru',
     photo: 'img/real/customers/faces/rider-03.webp',
   },
   {
     quote: 'The down payment and my first week, and I rode out the same day. Servicing is inside the rent, so I plan for one payment.',
-    name:  'Rider name',
+    name:  'Kavin S',
     role:  'Delivery rider, Coimbatore',
     photo: 'img/real/customers/faces/rider-04.webp',
   },
