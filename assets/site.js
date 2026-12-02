@@ -236,13 +236,13 @@ const TESTIMONIALS = [
   {
     quote: 'Charging costs me very little, and it is the same every week. I know what I am taking home before I start the day.',
     name:  'Nandhakumar',
-    role:  'Delivery rider, Chennai',
+    role:  'Delivery rider, Coimbatore',
     photo: 'img/real/customers/faces/rider-02-128.webp',
   },
   {
     quote: 'Something went wrong with the bike one evening. They had it back with me the next morning, so I did not lose a day of work.',
     name:  'Rajashekar',
-    role:  'Delivery rider, Bengaluru',
+    role:  'Delivery rider, Coimbatore',
     photo: 'img/real/customers/faces/rider-03-128.webp',
   },
   {
