@@ -5,7 +5,7 @@ const CONTACT = {
   phoneHref: 'tel:+918939245390',
   whatsapp: 'https://wa.me/918939245390', // same number as the phone line
   email: 'thauthkathri@bncmotors.in',
-  site: 'www.idelivery.in',       // TODO: this domain does not resolve
+  site: 'ideliverysolutions.com', // the live site; idelivery.in never resolved
   linkedin: 'https://www.linkedin.com/company/idelivery_solutions/home/',
 };
 

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Our own working notes. They are not deployed, but say so anyway in case that
+# ever changes.
+Disallow: /docs/
+
+Sitemap: https://ideliverysolutions.com/sitemap.xml
