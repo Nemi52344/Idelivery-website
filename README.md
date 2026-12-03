@@ -3,7 +3,7 @@
 Marketing website for iDelivery — EV rental, leasing and fleet sales for delivery
 riders and businesses in India.
 
-Live at <https://idelivery-mobility.netlify.app>.
+Live at <https://ideliverysolutions.com>.
 
 ## What this is
 
@@ -40,15 +40,26 @@ The site is also wired into this project's `.claude/launch.json` as
 
 ## Deploying
 
-Netlify, from the command line. **The repository is not connected to Netlify**,
-so pushing to `main` does *not* update the live site — the deploy is a separate
-step:
+**Pushing to `main` ships to production.** <https://ideliverysolutions.com>
+tracks this branch and picks the change up within a couple of minutes. There is
+no separate deploy step and nothing to run.
+
+This file used to say the opposite — that the repo was not connected and a push
+did nothing — which cost a session's worth of confusion on 3 December 2026,
+with changes repeatedly reported as "not live" while they had in fact been live
+for hours. If you change where the site is served from, change this section.
+
+### Preview links before you push
+
+Netlify is still useful for showing someone a change *before* it goes out. A
+deploy **without** `--prod` makes a throwaway URL and touches nothing public:
 
 ```
-netlify deploy --prod --dir . --site cc9290c0-f3cd-43d0-bbc5-923dbd877c6b
+netlify deploy --dir . --site cc9290c0-f3cd-43d0-bbc5-923dbd877c6b
 ```
 
-Worth connecting the repo to Netlify at some point so a push deploys by itself.
+`idelivery-mobility.netlify.app` — the `--prod` target — is an old copy that
+nobody maintains. Don't treat it as the live site and don't bother updating it.
 
 ## Things to know
 
