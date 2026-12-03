@@ -67,7 +67,7 @@ function footer() {
           <img src="img/mark.png" alt="" width="36" height="36">
           <span class="brand-word one"><span>i</span><span>Delivery</span></span>
         </a>
-        <p class="foot-tag">We run the EVs, so you can run your business. A division of Nemi.</p>
+        <p class="foot-tag">We run the EVs, so you can run your business.</p>
       </div>
       <div>
         <h4>Ride</h4>
@@ -98,7 +98,7 @@ function footer() {
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© ${new Date().getFullYear()} iDelivery. A division of Nemi.</span>
+      <span>© ${new Date().getFullYear()} iDelivery.</span>
       <span>${CONTACT.site}</span>
     </div>
   </div>`;

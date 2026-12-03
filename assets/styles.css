@@ -996,16 +996,9 @@ html.lenis, html.lenis body { height: auto; }
 .hero-full > .wrap { width: 100%; }
 
 /* ===== Theme from the iDelivery banner =====
-   Orange wordmark, "A DIVISION OF NEMI" chip, soft orange and teal washes on a faint grid, orange-to-teal line. */
+   Orange wordmark, soft orange and teal washes on a faint grid, orange-to-teal line. */
 .brand-word.one span:first-child { color: var(--white); }
 .brand-word.one span:last-child { color: var(--orange); }
-
-.nemi-chip {
-  display: inline-block; margin-bottom: 24px; padding: 9px 18px; border-radius: 4px;
-  border: 1px solid rgba(255,115,16,.6); background: rgba(255,115,16,.1);
-  font-size: .72rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--white);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
 
 /* light sections: banner-style washes over a faint grid */
 main > section:not(.dark):not(.paper):not(.closer):not(.hero):not(.hero-full):not(.p-hero):not(.cine) {
@@ -2110,7 +2103,7 @@ main > section.clients-strip { padding: 56px 0 60px; background: #faf9f7; border
 .crew-join i { font-style: normal; color: var(--orange); transition: transform .3s var(--ease); }
 .crew-join:hover i { transform: translateX(5px); }
 
-/* One corner radius across the site (matches the "A division of Nemi" chip); only dots, pins and glows stay round */
+/* One corner radius across the site; only dots, pins and glows stay round */
 .wa, .smodal-x, .btn .arr, .sbox-more i, .hot button, .avatar, .rider-av { border-radius: 4px; }
 
 /* Home service cards: no inner glass box; the photo fades into black and the text sits on the fade */
@@ -2583,7 +2576,6 @@ main > section.gr-sec::before, main > section.gr-sec::after { content: none !imp
 .team-v2 .lc-body b { font-size: clamp(1.06rem, 2.7vh, 1.32rem); letter-spacing: -.012em; }
 .team-v2 .lc-role { font-size: .63rem; font-weight: 700; letter-spacing: .2em; color: var(--orange); }
 .team-v2 .lc-from { font-size: .74rem; color: var(--muted); }
-.team-v2 .lc-from-nemi i { background: var(--teal); }
 
 /* subsidiary team: same card language, one tone quieter */
 .crew-sub { grid-column: 1 / -1; display: grid; gap: clamp(14px, 2vh, 20px); margin-top: clamp(16px, 2.6vh, 30px); }
