@@ -22,7 +22,7 @@ const CITIES = [
   { name: 'Mumbai', region: 'Maharashtra', services: ['Rental', 'Leasing', 'Service'], at: [19.0760, 72.8777], tag: 'l' },
   { name: 'Bengaluru', region: 'Karnataka', services: ['Rental', 'Leasing', 'Service'], at: [12.9716, 77.5946], tag: 'l' },
   { name: 'Chennai', region: 'Tamil Nadu', services: ['Rental', 'Leasing', 'Service'], at: [13.0827, 80.2707] },
-  { name: 'Coimbatore', region: 'Tamil Nadu', services: ['Rental', 'Service'], at: [11.0168, 76.9558], tag: 'l' },
+  { name: 'Coimbatore', region: 'Tamil Nadu', services: ['HQ', 'Rental', 'Service'], at: [11.0168, 76.9558], tag: 'l' },
 ];
 
 const PAGES = [

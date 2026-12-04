@@ -1508,6 +1508,9 @@ h2.oneline { white-space: nowrap; }
   .city-svc { grid-column: 2; justify-content: flex-start; }
 }
 .city-svc i.service { background: rgba(24,195,177,.12); color: #0e8a7d; } .city-svc i:nth-child(3):not(.service), .city-svc i:only-child:not(.service) { background: #f4f3f7; color: var(--ink); }
+/* HQ is not a service, it is where the company is. Orange so it reads as the
+   home city at a glance, the same tint-plus-darker-text pairing .service uses. */
+.city-svc i.hq { background: var(--orange-soft); color: var(--orange-300); }
 .city-sec .city-map .leaflet-tile { mix-blend-mode: normal; }
 @media (max-width: 600px) { .city-sec .city-map { height: 440px; } .city-sec .city-list li { padding: 12px 14px; gap: 8px 12px; } }
 
