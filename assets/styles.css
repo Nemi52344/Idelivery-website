@@ -2578,6 +2578,12 @@ main > section.gr-sec::before, main > section.gr-sec::after { content: none !imp
 .team-v2 .lc-body { padding-top: clamp(13px, 1.9vh, 17px); gap: 5px; }
 .team-v2 .lc-body b { font-size: clamp(1.06rem, 2.7vh, 1.32rem); letter-spacing: -.012em; }
 .team-v2 .lc-role { font-size: .63rem; font-weight: 700; letter-spacing: .2em; color: var(--orange); }
+/* The business development roles are long. In a 163px card on a phone, .2em
+   tracking pushed them onto three lines with the region left orphaned on the
+   last one, and made those two cards 296px tall against 240px for the rest of
+   the row. Measured in the browser: two lines from .14em down, so .13em with a
+   little room to spare. Desktop keeps the wider tracking. */
+@media (max-width: 879px) { .team-v2 .lc-role { letter-spacing: .13em; } }
 .team-v2 .lc-from { font-size: .74rem; color: var(--muted); }
 
 /* subsidiary team: same card language, one tone quieter */
